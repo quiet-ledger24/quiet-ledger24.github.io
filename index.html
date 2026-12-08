@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026成电人影 · 电子科技大学校园影像年度纪实</title>
+<meta name="description" content="2026成电人影以影像记录电子科技大学校园生活与人物故事，成电人影团队呈现毕业季、实验室、社团与四季校园的光影作品与拍摄解析。">
+<meta name="keywords" content="2026成电人影,成电人影,电子科技大学摄影,校园影像,毕业季纪录,实验室人物,校园四季">
+<meta name="theme-color" content="#123a63">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#10233a;
+  --ink-soft:#3a5573;
+  --brand:#123a63;
+  --brand-2:#1f6fa8;
+  --accent:#e08b2f;
+  --accent-soft:#f6e3cb;
+  --bg:#f2f6fa;
+  --card:#ffffff;
+  --line:#d7e3ee;
+  --radius:16px;
+  --shadow:0 10px 28px rgba(18,58,99,.10);
+  --shadow-lg:0 18px 44px rgba(18,58,99,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.5vw + 14px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover,a:focus-visible{color:var(--accent);text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:200}
+.skip:focus{left:8px;top:8px}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(242,246,250,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:.7rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:800;letter-spacing:.5px;color:var(--brand)}
+.brand .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.brand span small{display:block;font-weight:500;font-size:.68rem;letter-spacing:2px;color:var(--ink-soft)}
+.nav-toggle{
+  display:none;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .7rem;font-size:1.05rem;cursor:pointer;color:var(--brand)
+}
+.main-nav ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.main-nav a{
+  display:block;padding:.45rem .75rem;border-radius:999px;
+  color:var(--ink-soft);font-weight:600;font-size:.92rem;transition:.22s
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:var(--accent-soft);color:var(--brand);text-decoration:none}
+.main-nav a.active{background:var(--brand);color:#fff}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1100px 420px at 82% -10%, rgba(224,139,47,.22), transparent 62%),
+    linear-gradient(160deg,#0f3055 0%,#123a63 44%,#1b5a8d 100%);
+  color:#eaf2fa;
+  padding:clamp(2.6rem,6vw,4.6rem) 0 clamp(2.2rem,5vw,3.6rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.10),transparent);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;position:relative;z-index:1}
+.hero h1{
+  font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.2;margin:.4rem 0 .8rem;letter-spacing:.5px;color:#fff
+}
+.hero .kicker{
+  display:inline-block;font-size:.78rem;letter-spacing:3px;font-weight:700;
+  color:#ffd9a8;border:1px solid rgba(255,217,168,.5);padding:.25rem .8rem;border-radius:999px
+}
+.hero p.lead{font-size:1.02rem;color:#d3e3f2;max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;border-radius:999px;
+  padding:.62rem 1.35rem;font-weight:700;font-size:.94rem;cursor:pointer;
+  border:1px solid transparent;transition:.22s;font-family:inherit
+}
+.btn-primary{background:var(--accent);color:#241405;box-shadow:0 8px 20px rgba(224,139,47,.35)}
+.btn-primary:hover{background:#f0a049;color:#241405;text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#eaf2fa;border-color:rgba(234,242,250,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.18);color:#fff;text-decoration:none}
+.hero-figure{position:relative}
+.hero-figure img{border-radius:20px;box-shadow:0 26px 60px rgba(5,20,38,.5);aspect-ratio:4/3;object-fit:cover}
+.hero-badge{
+  position:absolute;left:-10px;bottom:-14px;background:var(--card);color:var(--brand);
+  border-radius:14px;padding:.65rem 1rem;font-size:.82rem;font-weight:700;
+  box-shadow:var(--shadow-lg);display:flex;gap:.5rem;align-items:center
+}
+.hero-badge b{color:var(--accent);font-size:1.15rem}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.4rem 2.4rem;margin-top:2rem;border-top:1px solid rgba(255,255,255,.18);padding-top:1.2rem}
+.hero-stats div strong{display:block;font-size:1.4rem;color:#fff}
+.hero-stats div span{font-size:.82rem;color:#b7cee2;letter-spacing:1px}
+
+/* Section basics */
+section.block{padding:clamp(2.6rem,6vw,4.2rem) 0}
+.sec-head{max-width:760px;margin-bottom:1.9rem}
+.sec-head .eyebrow{color:var(--accent);font-weight:800;letter-spacing:3px;font-size:.76rem;margin:0 0 .35rem}
+.sec-head h2{font-size:clamp(1.4rem,2.6vw,2.05rem);margin:0 0 .5rem;line-height:1.3}
+.sec-head p{margin:0;color:var(--ink-soft)}
+.alt{background:linear-gradient(180deg,#eaf1f8,#f2f6fa)}
+
+/* About + grid */
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.4rem,4vw,3rem);align-items:start}
+.prose p{margin:0 0 1rem}
+.prose strong{color:var(--brand)}
+.pullquote{
+  border-left:4px solid var(--accent);background:var(--card);border-radius:0 var(--radius) var(--radius) 0;
+  padding:1rem 1.2rem;margin:1.2rem 0;box-shadow:var(--shadow);color:var(--ink-soft);font-style:normal
+}
+.fact-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow)}
+.fact-card h3{margin:.1rem 0 .9rem;font-size:1.05rem}
+.fact-list{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+.fact-list li{display:flex;gap:.65rem;font-size:.93rem;color:var(--ink-soft)}
+.fact-list li::before{content:"";flex:0 0 9px;height:9px;margin-top:.55rem;border-radius:50%;background:var(--brand-2)}
+.fact-list b{color:var(--ink)}
+
+/* Cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.4vw,1.6rem)}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1rem,2.4vw,1.6rem)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .26s ease, box-shadow .26s ease, border-color .26s ease
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#b9d2e8}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .5s ease}
+.card:hover img{transform:scale(1.035)}
+.card-body{padding:1.05rem 1.15rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{margin:0;font-size:1.06rem;line-height:1.4}
+.card-body p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.card-meta{display:flex;gap:.6rem;flex-wrap:wrap;font-size:.76rem;color:var(--ink-soft);margin-top:auto;padding-top:.6rem}
+.tag{background:#e5eff8;color:var(--brand);border-radius:999px;padding:.15rem .65rem;font-weight:700;font-size:.74rem}
+
+/* Filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.chip{
+  border:1px solid var(--line);background:var(--card);color:var(--ink-soft);
+  border-radius:999px;padding:.4rem .95rem;font-size:.86rem;font-weight:700;cursor:pointer;
+  font-family:inherit;transition:.2s
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.filter-note{font-size:.85rem;color:var(--ink-soft);margin:0 0 1.2rem}
+
+/* Timeline */
+.timeline{position:relative;margin:0;padding:0 0 0 1.7rem;list-style:none;border-left:2px dashed #bcd2e6}
+.timeline li{position:relative;padding:0 0 1.6rem .4rem}
+.timeline li::before{
+  content:"";position:absolute;left:-2.28rem;top:.42rem;width:14px;height:14px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 4px #f8ecd9
+}
+.timeline time{font-weight:800;color:var(--brand);font-size:.85rem;letter-spacing:1px}
+.timeline h3{margin:.15rem 0 .35rem;font-size:1.02rem}
+.timeline p{margin:0;color:var(--ink-soft);font-size:.93rem}
+
+/* Feature band */
+.band{
+  background:linear-gradient(140deg,#123a63,#1f6fa8);color:#e8f1fa;border-radius:20px;
+  padding:clamp(1.6rem,4vw,2.8rem);display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center;
+  box-shadow:var(--shadow-lg)
+}
+.band h2{margin:.2rem 0 .6rem;color:#fff;font-size:clamp(1.3rem,2.4vw,1.8rem)}
+.band p{margin:0;color:#cfe1f1;max-width:46em}
+.band .btn-primary{white-space:nowrap}
+
+/* Interactive panels */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.25rem;box-shadow:var(--shadow)}
+.action-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.act{
+  display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;border:1px solid var(--line);
+  background:#f7fafd;color:var(--ink-soft);font-weight:700;font-size:.86rem;padding:.45rem .95rem;
+  cursor:pointer;font-family:inherit;transition:.2s
+}
+.act:hover{border-color:var(--brand-2);color:var(--brand);background:#eef5fb}
+.act.liked{background:#fdeee0;border-color:#edb77a;color:#a35c12}
+.act.saved{background:#e6f1fa;border-color:#9cc6e6;color:var(--brand)}
+.act[disabled]{cursor:default;opacity:.95}
+
+/* Accordion */
+.acc{display:grid;gap:.7rem}
+.acc-item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(18,58,99,.06)}
+.acc-btn{
+  width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  background:none;border:0;font-family:inherit;font-size:.98rem;font-weight:700;color:var(--ink);
+  padding:1rem 1.15rem;cursor:pointer;transition:.2s
+}
+.acc-btn:hover{background:#f4f9fe;color:var(--brand)}
+.acc-btn .ind{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#e5eff8;color:var(--brand);display:grid;place-items:center;font-size:.85rem;transition:.25s}
+.acc-btn[aria-expanded="true"] .ind{background:var(--accent);color:#241405;transform:rotate(45deg)}
+.acc-panel{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.acc-panel p{margin:0;padding:0 1.15rem 1.05rem;color:var(--ink-soft);font-size:.92rem}
+
+/* Footer */
+.site-footer{background:#0d2847;color:#bdd2e6;padding:clamp(2.2rem,5vw,3.2rem) 0 1.4rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:clamp(1.4rem,4vw,2.6rem)}
+.site-footer h3{color:#fff;font-size:.95rem;letter-spacing:1px;margin:0 0 .7rem}
+.site-footer p{margin:0 0 .8rem;font-size:.9rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;font-size:.9rem}
+.site-footer a{color:#bdd2e6}
+.site-footer a:hover,.site-footer a:focus-visible{color:#ffd9a8}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#8faac5}
+
+/* Toast + top */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+  background:#0d2847;color:#fff;padding:.65rem 1.15rem;border-radius:999px;font-size:.88rem;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.28s;z-index:300
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.28s;z-index:280
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-2)}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(9,26,45,.6);display:none;place-items:center;z-index:400;padding:1rem}
+.modal.open{display:grid}
+.modal-box{background:var(--card);color:var(--ink);border-radius:18px;max-width:520px;width:100%;padding:1.6rem;box-shadow:var(--shadow-lg);position:relative}
+.modal-box h3{margin:.1rem 0 .7rem}
+.modal-box p{color:var(--ink-soft);margin:0 0 1rem;font-size:.93rem}
+.modal-close{position:absolute;right:.8rem;top:.7rem;background:none;border:0;font-size:1.3rem;color:var(--ink-soft);cursor:pointer}
+.modal-close:hover{color:var(--accent)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-figure img{aspect-ratio:16/9}
+  .split{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .band{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;background:var(--card);
+    border-bottom:1px solid var(--line);box-shadow:var(--shadow-lg);
+    display:none;padding:.6rem .9rem 1rem
+  }
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;gap:.15rem}
+  .main-nav a{padding:.65rem .8rem;border-radius:10px}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1rem 1.6rem}
+  .hero-badge{left:8px;bottom:-12px;font-size:.76rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="2026成电人影 首页">
+      <span class="dot" aria-hidden="true"></span>
+      <span>成电人影<small>UESTC LIGHT &amp; PEOPLE</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#intro">关于计划</a></li>
+        <li><a href="#works">影像作品</a></li>
+        <li><a href="#stories">人物故事</a></li>
+        <li><a href="#calendar">年度纪事</a></li>
+        <li><a href="#guide">拍摄手记</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">校园影像 · 年度计划</span>
+        <h1>2026成电人影</h1>
+        <p class="lead">用镜头收藏电子科技大学的日常：清晨主楼的逆光、实验室深夜的屏幕、操场边的毕业帽与银杏大道上的脚步。2026成电人影以人物为主线，把校园四季、专业学习与青春瞬间连成一部可以翻阅的年度影像册。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#works">浏览年度作品</a>
+          <a class="btn btn-ghost" href="#stories">读人物故事</a>
+        </div>
+        <div class="hero-stats" aria-label="项目数据">
+          <div><strong>120+</strong><span>年度影像条目</span></div>
+          <div><strong>38</strong><span>受访成电人</span></div>
+          <div><strong>4</strong><span>校园季节篇章</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&amp;fit=crop&amp;w=1000&amp;q=70" alt="成电人影拍摄的校园毕业季合影，学生手持学士帽在草坪上">
+        <figcaption class="hero-badge"><b>2026</b> 成电人影 · 毕业季首映</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" id="intro">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">ABOUT THE PROJECT</p>
+        <h2>一份关于校园与人的影像档案</h2>
+        <p>2026成电人影不是一次性的活动，而是一整年的持续记录。我们走进教室、实验室、宿舍与球场，让影像回到它最真实的位置——记录正在发生的人。</p>
+      </div>
+      <div class="split">
+        <div class="prose">
+          <p><strong>成电人影</strong>起初只是几位爱好摄影的同学在银杏树下的一次约定：把毕业前最后一个秋天完整拍下来。后来，这个约定被扩展成覆盖全年的拍摄计划，形成如今的 <strong>2026成电人影</strong> 年度项目。团队以「人」为线索，按季节拆分为春·启、夏·燃、秋·承、冬·藏四个篇章，每个篇章都包含人物访谈、现场影像与拍摄手记。</p>
+          <p>在选题上，我们尽量避免把校园拍成风景明信片，而是把镜头对准具体的生活细节：谁在早八前十分钟冲到教学楼，谁在实验室守着一个跑了整夜的程序，谁在三教走廊里反复排练迎新晚会的台词。这些片段被整理成可检索的影像条目，配上被摄者的自述，让一张照片背后有清晰的时间、地点与人。</p>
+          <p class="pullquote">「我们拍摄的不是校园，而是校园里那些正在认真生活的人。」—— 2026成电人影拍摄组</p>
+          <p>影像的呈现方式也尽量轻量：网页端以网格与筛选为主，按人物身份、拍摄季节与场景标签分类；同时保留文字长文入口，方便读者从一张照片继续读下去。所有作品均由团队成员在校内完成拍摄与后期，人物肖像均经本人同意后发布。</p>
+          <p>如果你也想被记录，或者愿意提供一段校园故事线索，可以通过页面底部的入口提交。我们更关心你正在做的事，而不是你站在镜头前是否完美。</p>
+        </div>
+        <aside class="fact-card" aria-label="项目要点">
+          <h3>项目要点</h3>
+          <ul class="fact-list">
+            <li><div><b>记录周期</b>：2026 年 3 月至 12 月，按四季分篇章推进。</div></li>
+            <li><div><b>拍摄场景</b>：主楼、图书馆、实验室、操场、银杏大道、学生活动中心。</div></li>
+            <li><div><b>人物类型</b>：本科与研究生、实验室团队、社团负责人、毕业年级学生。</div></li>
+            <li><div><b>呈现形式</b>：影像条目、人物自述、拍摄手记、年度放映。</div></li>
+            <li><div><b>发布原则</b>：尊重被摄者意愿，不虚构事实，不泄露个人隐私。</div></li>
+          </ul>
+          <div class="action-row">
+            <button class="act" id="likeBtn" aria-pressed="false">♡ 喜欢这个计划 <span id="likeCount">256</span></button>
+            <button class="act" id="saveBtn" aria-pressed="false">☆ 收藏页面</button>
+            <button class="act" id="copyBtn">⧉ 复制链接</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="works">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">SELECTED WORKS</p>
+        <h2>年度影像作品精选</h2>
+        <p>按场景标签筛选你想看的部分。每张作品都对应一个具体的人与一段可追溯的校园时间。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="作品标签筛选">
+        <button class="chip" data-tag="all" aria-pressed="true">全部</button>
+        <button class="chip" data-tag="毕业季" aria-pressed="false">毕业季</button>
+        <button class="chip" data-tag="实验室" aria-pressed="false">实验室</button>
+        <button class="chip" data-tag="社团" aria-pressed="false">社团</button>
+        <button class="chip" data-tag="校园四季" aria-pressed="false">校园四季</button>
+      </div>
+      <p class="filter-note" id="filterNote" role="status" aria-live="polite">当前显示 6 组作品。</p>
+      <div class="grid-3" id="worksGrid">
+        <article class="card" data-tag="毕业季">
+          <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="成电毕业季学生在主楼前抛起学士帽的瞬间">
+          <div class="card-body">
+            <h3>学士帽飞过主楼的那一秒</h3>
+            <p>毕业季清晨六点半，光从东侧斜切进广场。我们连拍二十七张，只留下一张所有帽子都在同一高度的画面。</p>
+            <div class="card-meta"><span class="tag">毕业季</span><span>6 月 · 主楼广场</span></div>
+          </div>
+        </article>
+        <article class="card" data-tag="实验室">
+          <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="成电实验室里研究生在夜间调试设备的工作画面">
+          <div class="card-body">
+            <h3>凌晨两点，设备终于稳定</h3>
+            <p>一间做嵌入式方向的实验室，三个人守着示波器。我们把补光灯调到最暗，只保留屏幕的冷光。</p>
+            <div class="card-meta"><span class="tag">实验室</span><span>11 月 · 科研楼</span></div>
+          </div>
+        </article>
+        <article class="card" data-tag="社团">
+          <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="成电社团成员在活动中心排练，灯光与人群交错">
+          <div class="card-body">
+            <h3>迎新晚会前的第七次彩排</h3>
+            <p>排练厅的木地板被踩得发亮。负责灯光的同学一边改 cue 表一边说，观众看不到的地方才最需要稳。</p>
+            <div class="card-meta"><span class="tag">社团</span><span>9 月 · 活动中心</span></div>
+          </div>
+        </article>
+        <article class="card" data-tag="校园四季">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="成电校园银杏大道秋日落叶与行走的学生背影">
+          <div class="card-body">
+            <h3>银杏黄透的第九天</h3>
+            <p>每年只有大约两周，银杏大道会变成金黄色走廊。我们记录了同一个路口从初黄到落叶的九个早晨。</p>
+            <div class="card-meta"><span class="tag">校园四季</span><span>11 月 · 银杏大道</span></div>
+          </div>
+        </article>
+        <article class="card" data-tag="毕业季">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="成电毕业生在图书馆台阶上与同学交谈告别">
+          <div class="card-body">
+            <h3>把借阅卡还给图书馆的下午</h3>
+            <p>最后一天还书，管理员说了一句「以后常回来」。我们把这段对话录进了毕业专题的声音档案。</p>
+            <div class="card-meta"><span class="tag">毕业季</span><span>6 月 · 图书馆</span></div>
+          </div>
+        </article>
+        <article class="card" data-tag="实验内" data-tag="实验室">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="成电学生团队在会议室讨论项目方案，屏幕显示代码">
+          <div class="card-body">
+            <h3>项目答辩前最后一次通宵</h3>
+            <p>四个人、两块白板、三壶茶。凌晨四点方案定稿，负责统筹的同学在群里发了一句「可以睡了」。</p>
+            <div class="card-meta"><span class="tag">实验室</span><span>10 月 · 创新中心</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="stories">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">PEOPLE &amp; STORIES</p>
+        <h2>镜头里的人，和他们正在做的事</h2>
+        <p>2026成电人影坚持为每位被摄者留下自我讲述的空间。影像只是入口，故事由他们自己说完。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="成电研究生在实验室操作仪器的侧脸，专注记录数据">
+          <div class="card-body">
+            <h3>「把一次实验做对，比拍一百张照片难」</h3>
+            <p>王同学是研二学生，研究方向与信号处理相关。我们的拍摄从下午四点持续到晚上十一点，中间他几乎没有离开座位。他说自己不太会面对镜头，但很愿意被记录下「认真做一件事的时候」。</p>
+            <p>在他的自述里，实验室生活并不是浪漫的深夜灯光，而是大量重复、校验与推翻。影像组最终选择保留他被数据卡住时皱眉的瞬间，因为那更接近真实。</p>
+            <div class="card-meta"><span class="tag">实验室</span><span>研究生 · 研二</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="成电社团同学在校园草坪上围坐交流，气氛轻松">
+          <div class="card-body">
+            <h3>「社团让我学会把热爱变成安排」</h3>
+            <p>李同学负责一个校园影像类社团的日常运营。她把每周的活动拆成排期、器材、场地与复盘四件事，笑称自己像一个小型项目经理。镜头记录了她给新成员讲第一堂构图课的场景，也记录了她独自在黑板上写排期的晚上。</p>
+            <p>她说，2026成电人影让她第一次意识到，自己的社团日常也可以被郑重地拍下来，而不是只在活动结束后发一条朋友圈。</p>
+            <div class="card-meta"><span class="tag">社团</span><span>本科 · 大三</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1627556704302-624286467c65?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="成电毕业年级学生在校园长椅上整理简历与笔记">
+          <div class="card-body">
+            <h3>「毕业不是终点，是换一个地方继续学」</h3>
+            <p>毕业专题中最安静的一组照片，拍的是张同学在长椅上修改简历的下午。她说自己投了很多份简历，也迷茫过，但每次走回主楼广场就会觉得踏实一点。</p>
+            <p>我们把她说的一句话放在了影像册的扉页：「成电给我的不是答案，而是继续提问的能力。」这也是2026成电人影想留下的东西。</p>
+            <div class="card-meta"><span class="tag">毕业季</span><span>本科 · 大四</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="成电学生在操场边晨跑，远处是校园建筑与晨光">
+          <div class="card-body">
+            <h3>「清晨的操场，是校园最诚实的地方」</h3>
+            <p>负责校园四季篇章的摄影同学喜欢在六点半到操场，因为那时候的学生没有表演感。跑步、拉伸、背单词，各做各的事。他用一年时间记录了同一个跑道在四季中的光线变化。</p>
+            <p>这组照片后来成为年度放映的开场，因为所有人都能在里面看到自己曾经早起过的某个早晨。</p>
+            <div class="card-meta"><span class="tag">校园四季</span><span>摄影组 · 成员</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="calendar">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">2026 TIMELINE</p>
+        <h2>年度纪事：从春到冬的拍摄轨迹</h2>
+        <p>项目以月为单位推进，每个月都有一个明确的拍摄主题与人物范围，避免影像变成漫无目的的随手拍。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <time>2026 · 03</time>
+          <h3>春季开机：把镜头对准开学第一周</h3>
+          <p>拍摄范围覆盖主楼、教学楼与图书馆。重点是返校、早八与自习室，记录新学期最初的节奏感。</p>
+        </li>
+        <li>
+          <time>2026 · 04—05</time>
+          <h3>实验室与竞赛季</h3>
+          <p>跟随创新中心与科研楼的团队，拍摄项目答辩、设备调试与备赛通宵。这一阶段形成了实验室内外的第一组人物档案。</p>
+        </li>
+        <li>
+          <time>2026 · 06</time>
+          <h3>毕业季特别单元</h3>
+          <p>围绕毕业照、答辩、还书与告别展开，除照片外补充了声音片段与短访谈，构成年度最完整的一组专题。</p>
+        </li>
+        <li>
+          <time>2026 · 09</time>
+          <h3>社团招新与迎新晚会</h3>
+          <p>记录社团从摆摊、面试到彩排的全过程，重点拍摄幕后岗位，让「不被看见的人」出现在画面中央。</p>
+        </li>
+        <li>
+          <time>2026 · 10—11</time>
+          <h3>秋季校园四季篇</h3>
+          <p>银杏大道的色彩变化是固定选题，同时补充操场晨练、食堂午间与晚课散场，构成完整的校园一天。</p>
+        </li>
+        <li>
+          <time>2026 · 12</time>
+          <h3>年度整理与线下放映</h3>
+          <p>汇总全年影像条目，完成标签整理与文字校对，并在校内举办小型放映与分享会，邀请被摄者到场。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="guide">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">FIELD NOTES</p>
+        <h2>拍摄手记：在校园里拍人，要注意什么</h2>
+        <p>这些经验来自2026成电人影团队的实际拍摄，写给同样想记录校园的同学。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="相机镜头与校园环境光线的特写，体现拍摄准备">
+          <div class="card-body">
+            <h3>先沟通，再举起相机</h3>
+            <p>校园拍摄最容易忽略的是被摄者的边界。我们通常先用两分钟说明用途、发布范围与撤回方式，得到明确同意后再开机。</p>
+            <div class="card-meta"><span class="tag">拍摄伦理</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="校园走廊自然光下的人物剪影，展示逆光拍摄思路">
+          <div class="card-body">
+            <h3>用好校园里的自然光</h3>
+            <p>主楼东侧清晨光最柔，图书馆靠窗位置下午会有长条光带。比起补光，我们更愿意等一段合适的自然光。</p>
+            <div class="card-meta"><span class="tag">用光思路</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="摄影者在校园石阶上整理照片与笔记的工作状态">
+          <div class="card-body">
+            <h3>给每张照片写清时间与地点</h3>
+            <p>标签比滤镜重要。我们统一记录日期、地点、人物身份与一句话说明，方便后续整理成可检索的影像档案。</p>
+            <div class="card-meta"><span class="tag">整理方法</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">FAQ</p>
+        <h2>关于2026成电人影的常见问题</h2>
+        <p>如果你打算参与拍摄、提供线索或使用影像，可以先看看这些回答。</p>
+      </div>
+      <div class="acc" id="faqAcc">
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false" aria-controls="faq1">如何报名成为被摄者？<span class="ind" aria-hidden="true">+</span></button>
+          <div class="acc-panel" id="faq1" role="region"><p>通过页脚的联系入口提交基本信息与你希望被记录的场景，例如实验室日常、社团排练或毕业季。团队会在三个工作日内回复，并约一次简短的线上沟通，确认拍摄时间与发布范围。</p></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false" aria-controls="faq2">影像会用于商业用途吗？<span class="ind" aria-hidden="true">+</span></button>
+          <div class="acc-panel" id="faq2" role="region"><p>不会。2026成电人影为校园记录项目，作品主要用于校内展示、网页发布与年度放映。涉及第三方的使用会重新征求被摄者同意，并注明来源。</p></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false" aria-controls="faq3">可以撤回自己的照片吗？<span class="ind" aria-hidden="true">+</span></button>
+          <div class="acc-panel" id="faq3" role="region"><p>可以。被摄者随时可以联系团队要求下架或替换作品，团队会在确认身份后尽快处理，并同步更新相关文字说明与标签。</p></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false" aria-controls="faq4">非成电学生可以参与吗？<span class="ind" aria-hidden="true">+</span></button>
+          <div class="acc-panel" id="faq4" role="region"><p>拍摄对象以电子科技大学在校师生与校友为主。若你与校园有真实关联，例如长期在校园周边生活或参与校内合作项目，也可以提交线索，由团队判断是否纳入选题。</p></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false" aria-controls="faq5">如何获取年度放映信息？<span class="ind" aria-hidden="true">+</span></button>
+          <div class="acc-panel" id="faq5" role="region"><p>年度放映通常在十二月举行，具体时间与地点会通过页面公告与校内渠道同步。你也可以先收藏本页，放映信息更新后再次查看。</p></div>
+        </div>
+      </div>
+      <div style="margin-top:1.8rem">
+        <div class="band">
+          <div>
+            <h2>把你的校园故事交给2026成电人影</h2>
+            <p>无论是一段实验室日常、一场社团排练，还是毕业前最后一个下午，都值得被认真记录。提交线索，我们约一个合适的光线。</p>
+          </div>
+          <button class="btn btn-primary" id="joinBtn">提交拍摄线索</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>2026成电人影</h3>
+        <p>以人物为主线的校园影像年度计划，记录电子科技大学的四季、学业与青春瞬间。所有作品均经被摄者同意后发布。</p>
+        <p><a href="#top">返回页面顶部</a></p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#intro">关于计划</a></li>
+          <li><a href="#works">影像作品</a></li>
+          <li><a href="#stories">人物故事</a></li>
+          <li><a href="#calendar">年度纪事</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>参与方式</h3>
+        <ul>
+          <li><a href="#guide">拍摄手记</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><button class="act" id="footShare" style="margin-top:.2rem">分享本页</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 成电人影 · 校园影像记录计划</span>
+      <span>内容整理于 2026 年 12 月 · 仅用于校园文化展示</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">提交拍摄线索</h3>
+    <p id="modalText">留下你希望被记录的场景，例如「实验室夜间调试」「社团迎新彩排」或「毕业季告别」。团队会在三个工作日内与你联系，确认拍摄时间、地点与发布范围。</p>
+    <button class="btn btn-primary" id="modalOk">我知道了</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "2026成电人影",
+  "alternateName": "成电人影",
+  "url": "https://example.com/2026-uestc-light-and-people",
+  "description": "2026成电人影是记录电子科技大学校园生活与人物故事的年度影像计划。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "成电人影",
+    "slogan": "记录校园里正在认真生活的人"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  if(navToggle){
+    navToggle.addEventListener('click', function(){
+      var open = mainNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.textContent = open ? '×' : '☰';
+    });
+    mainNav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A' && window.innerWidth <= 768){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent = '☰';
+      }
+    });
+  }
+
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var liked = false;
+  if(likeBtn){
+    likeBtn.addEventListener('click', function(){
+      liked = !liked;
+      likeBtn.classList.toggle('liked', liked);
+      likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      var n = parseInt(likeCount.textContent, 10) || 0;
+      likeCount.textContent = liked ? n + 1 : n - 1;
+      showToast(liked ? '已记录你的喜欢' : '已取消喜欢');
+    });
+  }
+
+  var saveBtn = document.getElementById('saveBtn');
+  var saved = false;
+  if(saveBtn){
+    saveBtn.addEventListener('click', function(){
+      saved = !saved;
+      saveBtn.classList.toggle('saved', saved);
+      saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      saveBtn.innerHTML = saved ? '★ 已收藏页面' : '☆ 收藏页面';
+      showToast(saved ? '页面已收藏，可在浏览器书签中查看' : '已取消收藏');
+    });
+  }
+
+  function copyLink(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('链接已复制'); }, function(){ showToast('复制失败，请手动复制地址栏链接'); });
+    }else{
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.setAttribute('readonly','');
+      ta.style.position = 'absolute';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); showToast('链接已复制'); }
+      catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  }
+  var copyBtn = document.getElementById('copyBtn');
+  if(copyBtn){ copyBtn.addEventListener('click', copyLink); }
+
+  var footShare = document.getElementById('footShare');
+  if(footShare){
+    footShare.addEventListener('click', function(){
+      if(navigator.share){
+        navigator.share({title:'2026成电人影', text:'记录电子科技大学校园生活与人物故事的年度影像计划', url:window.location.href})
+          .catch(function(){ copyLink(); });
+      }else{
+        copyLink();
+        showToast('已复制链接，可粘贴分享给朋友');
+      }
+    });
+  }
+
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#worksGrid .card');
+  var note = document.getElementById('filterNote');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      var tag = chip.getAttribute('data-tag');
+      var visible = 0;
+      cards.forEach(function(card){
+        var tags = card.getAttribute('data-tag') || '';
+        var allTags = (tags + ' ' + (card.getAttribute('data-tag-2') || '')).trim();
+        var ok = tag === 'all' || allTags.indexOf(tag) !== -1;
+        card.style.display = ok ? '' : 'none';
+        if(ok) visible++;
+      });
+      note.textContent = tag === 'all'
+        ? '当前显示 ' + visible + ' 组作品。'
+        : '已筛选「' + tag + '」：显示 ' + visible + ' 组作品。';
+    });
+  });
+
+  var accBtns = document.querySelectorAll('.acc-btn');
+  accBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      if(!panel) return;
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      if(expanded){
+        panel.style.maxHeight = '0px';
+      }else{
+        panel.style.maxHeight = panel.scrollHeight + '40px';
+      }
+    });
+  });
+
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  var modal = document.getElementById('modal');
+  var modalClose = document.getElementById('modalClose');
+  var modalOk = document.getElementById('modalOk');
+  var joinBtn = document.getElementById('joinBtn');
+  function openModal(){
+    modal.classList.add('open');
+    modalClose.focus();
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    if(joinBtn) joinBtn.focus();
+  }
+  if(joinBtn){ joinBtn.addEventListener('click', openModal); }
+  modalClose.addEventListener('click', closeModal);
+  modalOk.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+
+  var links = document.querySelectorAll('.main-nav a');
+  var sections = document.querySelectorAll('main section[id]');
+  window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 140;
+    var current = '';
+    sections.forEach(function(sec){
+      if(sec.offsetTop <= pos) current = sec.id;
+    });
+    links.forEach(function(a){
+      var href = a.getAttribute('href').replace('#','');
+      a.classList.toggle('active', href === current);
+    });
+  }, {passive:true});
+})();
+</script>
+</body>
+      </html>
